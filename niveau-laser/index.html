@@ -24,7 +24,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transfor
 .fx{position:absolute;left:0;top:0;background:var(--fix);opacity:.9}
 #fh{width:300vmax;height:2px;transform:translate(-50%,-50%)}
 #fv{width:2px;height:300vmax;transform:translate(-50%,-50%)}
-#fixed.off{display:none}
+#fixed.off,.fx.off{display:none}
 #dot{position:absolute;left:0;top:0;width:14px;height:14px;border:2px solid var(--laser);border-radius:50%;transform:translate(-50%,-50%)}
 #hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;display:flex;justify-content:center;pointer-events:none}
 #read{background:var(--ui);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:16px;padding:8px 16px;text-align:center;min-width:170px}
@@ -62,7 +62,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transfor
 #shot small{opacity:.7}
 @media (orientation:landscape) and (max-height:600px){
 #bar{left:auto;top:0;bottom:0;right:0;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 10px) 8px 8px;flex-direction:row;justify-content:flex-end;align-items:center}
-#btns{display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:8px;padding:0;align-content:center;justify-items:center}
+#btns{display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,auto);gap:8px;padding:0;align-content:center;justify-items:center}
 #btns .b span{display:none}
 .b{width:46px;height:46px}.b.big{width:56px;height:56px}
 #zoomRow{width:min(320px,45vw)}
@@ -83,6 +83,9 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transfor
 #needle{position:absolute;left:50%;top:-12px;width:0;height:0;margin-left:-6px;border:6px solid transparent;border-top:10px solid var(--laser)}
 .wv{margin-top:4px;font-size:13px;font-weight:600}
 @media (orientation:landscape) and (max-height:600px){#wc{right:auto;left:10px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 10px)}}
+#panel{display:none;gap:22px 14px;flex-wrap:wrap;justify-content:center;background:var(--ui);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:24px;padding:14px 16px 28px;max-width:92vw}
+#panel.on{display:flex}
+@media (orientation:landscape) and (max-height:600px){#panel{flex-direction:column;flex-wrap:nowrap;padding:12px 14px;gap:8px}#panel .b span{position:static;display:none}}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
 </style>
 </head>
@@ -96,17 +99,19 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transfor
   <div id="hud"><div id="read"><div id="ang">0,0°</div><div id="sub">Inclinaison avant/arrière : 0°</div><div id="warn">Tenez le téléphone debout pour mesurer</div></div></div>
   <div id="bar">
     <div id="zoomRow"><span>Zoom</span><input id="zr" type="range" min="1" max="5" step="0.1" value="1" aria-label="Zoom"><span id="zval">1,0×</span></div>
-    <div id="btns">
-      <button class="b act" id="bH" aria-label="Trait horizontal"><svg viewBox="0 0 24 24"><path d="M3 12h18"/></svg><span>Horizontal</span></button>
-      <button class="b act" id="bV" aria-label="Trait vertical"><svg viewBox="0 0 24 24"><path d="M12 3v18"/></svg><span>Vertical</span></button>
-      <button class="b big" id="bS" aria-label="Capture d'écran"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-      <button class="b actg" id="bF" aria-label="Traits fixes"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h16" stroke-dasharray="2 2"/></svg><span>Fixes</span></button>
-      <button class="b" id="bZ" aria-label="Zoom"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg><span>Zoom</span></button>
+    <div id="panel">
       <button class="b act" id="bB" aria-label="Niveau à bulle"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="4"/><circle cx="12" cy="12" r="2"/></svg><span>Bulle</span></button>
       <button class="b act" id="bK" aria-label="Boussole"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 4-4 2 2-4z"/></svg><span>Boussole</span></button>
-      <button class="b hide" id="bT" aria-label="Lampe"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 6H9zM9 9h6v12H9zM12 13v3"/></svg><span>Lampe</span></button>
       <button class="b" id="bC" aria-label="Calibrer"><svg viewBox="0 0 24 24"><path d="M3 15h18M7 15v-3M12 15v-5M17 15v-3"/></svg><span>Calibrer</span></button>
       <button class="b" id="bP" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Plein écran</span></button>
+    </div>
+    <div id="btns">
+      <button class="b act" id="bR" aria-label="Traits de niveau (rouges)"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg><span>Les deux</span></button>
+      <button class="b big" id="bS" aria-label="Capture d'écran"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+      <button class="b actg" id="bF" aria-label="Traits fixes (verts)"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg><span>Les deux</span></button>
+      <button class="b" id="bZ" aria-label="Zoom"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg><span>Zoom</span></button>
+      <button class="b hide" id="bT" aria-label="Lampe"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 6H9zM9 9h6v12H9zM12 13v3"/></svg><span>Lampe</span></button>
+      <button class="b" id="bG" aria-label="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Paramètres</span></button>
     </div>
   </div>
 </div>
@@ -131,7 +136,7 @@ const fixedEl=$('fixed');
 const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let track=null,hwZoom=null,zoom=1,roll=0,pitch=0,offset=0,gx=0,gy=0,gz=0,have=false;
 let hx=0,hy=1,haveH=false,iosOff=null,heading=null;
-let cx=0,cy=0,showH=true,showV=true,showF=true,torch=false,lastBlob=null;
+let cx=0,cy=0,showH=true,showV=true,showF=true,showFH=true,showFV=true,mR=0,mF=0,torch=false,lastBlob=null;
 const fmt=(n,d=1)=>n.toFixed(d).replace('.',',').replace('-0,0','0,0');
 
 function screenAngle(){
@@ -226,11 +231,13 @@ async function start(){
 $('go').addEventListener('click',start);
 
 function toggle(btn,el,flag){btn.classList.toggle('act',flag);el.classList.toggle('off',!flag)}
-$('bH').addEventListener('click',()=>{showH=!showH;toggle($('bH'),lh,showH)});
-$('bV').addEventListener('click',()=>{showV=!showV;toggle($('bV'),lv,showV)});
+const MODES=[['Les deux','M3 12h18M12 3v18',1,1],['Horizontal','M3 12h18',1,0],['Vertical','M12 3v18',0,1],['Aucun','M3 12h18M12 3v18M5 5l14 14',0,0]];
+function setMode(btn,m,cls){const d=MODES[m];btn.querySelector('path').setAttribute('d',d[1]);btn.querySelector('span').textContent=d[0];btn.classList.toggle(cls,m<3);btn.setAttribute('aria-label',btn.getAttribute('aria-label').split(' :')[0]+' : '+d[0]);return d}
+$('bR').addEventListener('click',()=>{mR=(mR+1)%4;const d=setMode($('bR'),mR,'act');showH=!!d[2];showV=!!d[3];lh.classList.toggle('off',!showH);lv.classList.toggle('off',!showV)});
+$('bG').addEventListener('click',()=>{const on=$('panel').classList.toggle('on');$('bG').classList.toggle('act',on)});
 $('bB').addEventListener('click',e=>{const on=$('wb').classList.toggle('off');$('bB').classList.toggle('act',!on)});
 $('bK').addEventListener('click',e=>{const on=$('wc').classList.toggle('off');$('bK').classList.toggle('act',!on)});
-$('bF').addEventListener('click',()=>{showF=!showF;$('bF').classList.toggle('actg',showF);fixedEl.classList.toggle('off',!showF)});
+$('bF').addEventListener('click',()=>{mF=(mF+1)%4;const d=setMode($('bF'),mF,'actg');showFH=!!d[2];showFV=!!d[3];showF=showFH||showFV;$('fh').classList.toggle('off',!showFH);$('fv').classList.toggle('off',!showFV)});
 $('bT').addEventListener('click',()=>{if(!track)return;torch=!torch;track.applyConstraints({advanced:[{torch}]}).then(()=>$('bT').classList.toggle('act',torch)).catch(()=>{torch=false;$('bT').classList.add('hide')})});
 const fsEl=document.documentElement;
 const isFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
@@ -278,7 +285,7 @@ function capture(){
   const sw=W/s,sh=H/s;
   g.drawImage(v,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,W,H);
   const r=roll-offset,L=Math.hypot(W,H)*2;
-  if(showF){g.save();g.translate(W/2+cx,H/2+cy);g.strokeStyle='#22e05a';g.lineWidth=2;g.beginPath();g.moveTo(-L,0);g.lineTo(L,0);g.moveTo(0,-L);g.lineTo(0,L);g.stroke();g.restore()}
+  if(showF){g.save();g.translate(W/2+cx,H/2+cy);g.strokeStyle='#22e05a';g.lineWidth=2;g.beginPath();if(showFH){g.moveTo(-L,0);g.lineTo(L,0)}if(showFV){g.moveTo(0,-L);g.lineTo(0,L)}g.stroke();g.restore()}
   g.save();g.translate(W/2+cx,H/2+cy);g.rotate(-r*Math.PI/180);
   g.strokeStyle='#ff2b2b';g.lineWidth=2;g.shadowColor='#ff2b2b';g.shadowBlur=10;
   g.beginPath();if(showH){g.moveTo(-L,0);g.lineTo(L,0)}if(showV){g.moveTo(0,-L);g.lineTo(0,L)}g.stroke();
