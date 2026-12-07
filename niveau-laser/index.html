@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Niveau laser</title>
+<style>
+:root{--laser:#ff2b2b;--ok:#2bff7a;--ui:rgba(18,18,20,.62);--ink:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:0;overflow:hidden}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+#lines{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.ln{position:absolute;left:0;top:0;background:var(--laser);box-shadow:0 0 6px var(--laser),0 0 14px rgba(255,43,43,.6)}
+#lh{width:300vmax;height:2px;transform:translate(-50%,-50%)}
+#lv{width:2px;height:300vmax;transform:translate(-50%,-50%)}
+.ln.off{display:none}
+#dot{position:absolute;left:0;top:0;width:14px;height:14px;border:2px solid var(--laser);border-radius:50%;transform:translate(-50%,-50%)}
+#hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;display:flex;justify-content:center;pointer-events:none}
+#read{background:var(--ui);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:16px;padding:8px 16px;text-align:center;min-width:170px}
+#ang{font-size:40px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+#ang.lvl{color:var(--ok)}
+#sub{font-size:13px;opacity:.85;font-variant-numeric:tabular-nums}
+#warn{margin-top:4px;font-size:13px;color:#ffd24a;display:none}
+#bar{position:absolute;left:0;right:0;bottom:0;padding:12px 12px calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;align-items:center;gap:12px}
+#zoomRow{display:none;align-items:center;gap:10px;width:min(420px,92vw);background:var(--ui);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:28px;padding:8px 16px}
+#zoomRow.on{display:flex}
+#zoomRow input{flex:1;accent-color:var(--laser);height:32px}
+#zval{min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+#btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.b{width:58px;height:58px;border-radius:50%;border:0;background:var(--ui);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;position:relative}
+.b svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.b.act{background:rgba(255,43,43,.85)}
+.b.big{width:70px;height:70px;background:#fff;color:#111}
+.b.big svg{width:32px;height:32px}
+.b:active{transform:scale(.94)}
+.b:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.b span{position:absolute;bottom:-17px;font-size:11px;white-space:nowrap;opacity:.85;text-shadow:0 1px 2px #000}
+#btns{padding-bottom:14px}
+#start,#shot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:#0b0b0c}
+#start h1{margin:0;font-size:34px;line-height:1.05}
+#start p{margin:0;max-width:30em;opacity:.8}
+#start svg{width:120px;height:120px}
+.cta{font:600 18px system-ui,sans-serif;border:0;border-radius:30px;padding:16px 34px;background:var(--laser);color:#fff;cursor:pointer}
+#err{color:#ffb4b4;max-width:30em;display:none}
+#shot{display:none;background:rgba(0,0,0,.92);z-index:5}
+#shot img{max-width:100%;max-height:68vh;border-radius:10px;box-shadow:0 6px 30px rgba(0,0,0,.6)}
+#shot .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.cta.sec{background:#333}
+#shot small{opacity:.7}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="v" playsinline muted autoplay></video>
+  <div id="lines"><div id="lh" class="ln"></div><div id="lv" class="ln"></div><div id="dot"></div></div>
+  <div id="hud"><div id="read"><div id="ang">0,0°</div><div id="sub">Inclinaison avant/arrière : 0°</div><div id="warn">Tenez le téléphone debout pour mesurer</div></div></div>
+  <div id="bar">
+    <div id="zoomRow"><span>Zoom</span><input id="zr" type="range" min="1" max="5" step="0.1" value="1" aria-label="Zoom"><span id="zval">1,0×</span></div>
+    <div id="btns">
+      <button class="b act" id="bH" aria-label="Trait horizontal"><svg viewBox="0 0 24 24"><path d="M3 12h18"/></svg><span>Horizontal</span></button>
+      <button class="b act" id="bV" aria-label="Trait vertical"><svg viewBox="0 0 24 24"><path d="M12 3v18"/></svg><span>Vertical</span></button>
+      <button class="b big" id="bS" aria-label="Capture d'écran"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+      <button class="b" id="bZ" aria-label="Zoom"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg><span>Zoom</span></button>
+      <button class="b" id="bC" aria-label="Calibrer"><svg viewBox="0 0 24 24"><path d="M3 15h18M7 15v-3M12 15v-5M17 15v-3"/></svg><span>Calibrer</span></button>
+    </div>
+  </div>
+</div>
+<div id="flash"></div>
+<div id="start">
+  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" stroke="#ff2b2b" stroke-width="3"/><path d="M4 60h112M60 4v112" stroke="#ff2b2b" stroke-width="3" style="filter:drop-shadow(0 0 4px #ff2b2b)"/></svg>
+  <h1>Niveau laser</h1>
+  <p>La caméra arrière s'affiche avec un trait horizontal et un trait vertical qui restent de niveau grâce à l'inclinomètre du téléphone. Glissez sur l'écran pour déplacer la croix, double-tapez pour la recentrer.</p>
+  <button class="cta" id="go">Démarrer</button>
+  <p id="err"></p>
+</div>
+<div id="shot">
+  <img id="si" alt="Capture">
+  <small>Sur iPhone, vous pouvez aussi appuyer longuement sur l'image pour l'enregistrer.</small>
+  <div class="row"><button class="cta" id="sSave">Enregistrer / partager</button><button class="cta sec" id="sClose">Fermer</button></div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const v=$('v'),lines=$('lines'),lh=$('lh'),lv=$('lv'),dot=$('dot'),ang=$('ang'),sub=$('sub'),warn=$('warn');
+const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let track=null,hwZoom=null,zoom=1,roll=0,pitch=0,offset=0,gx=0,gy=0,gz=0,have=false;
+let cx=0,cy=0,showH=true,showV=true,lastBlob=null;
+const fmt=(n,d=1)=>n.toFixed(d).replace('.',',').replace('-0,0','0,0');
+
+function screenAngle(){
+  if(screen.orientation&&typeof screen.orientation.angle==='number')return screen.orientation.angle;
+  return typeof window.orientation==='number'?window.orientation:0;
+}
+function onMotion(e){
+  const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+  let x=a.x,y=a.y,z=a.z;if(iOS){x=-x;y=-y;z=-z}
+  const k=have?0.12:1;gx+=(x-gx)*k;gy+=(y-gy)*k;gz+=(z-gz)*k;have=true;
+}
+function frame(){
+  if(have){
+    let t=Math.atan2(-gx,gy)*180/Math.PI+screenAngle();
+    t=((t+180)%360+360)%360-180;
+    roll=t;
+    pitch=Math.atan2(gz,Math.hypot(gx,gy))*180/Math.PI;
+    const r=roll-offset;
+    lines.style.transform=`translate(${cx}px,${cy}px) rotate(${-r}deg)`;
+    const shown=((r+180)%360+360)%360-180;
+    ang.textContent=fmt(shown)+'°';
+    ang.classList.toggle('lvl',Math.abs(shown)<0.5);
+    sub.textContent='Inclinaison avant/arrière : '+fmt(pitch,0)+'°';
+    warn.style.display=Math.abs(pitch)>65?'block':'none';
+  }
+  requestAnimationFrame(frame);
+}
+
+async function start(){
+  const err=$('err');err.style.display='none';
+  const fail=m=>{err.textContent=m;err.style.display='block'};
+  if(!window.isSecureContext){fail("Cette page a été ouverte comme un fichier local ("+location.protocol+"). Le navigateur bloque alors la caméra et les capteurs. Ouvrez l'app depuis un lien https:// pour qu'elle fonctionne.");return}
+  try{
+    if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
+      const p=await DeviceMotionEvent.requestPermission();
+      if(p!=='granted')throw new Error('capteurs');
+    }
+    window.addEventListener('devicemotion',onMotion);
+  }catch(e){fail(iOS?"L'accès aux capteurs de mouvement a été refusé. Sur iPhone : Réglages › Safari › Mouvement et orientation, puis rechargez la page.":"L'accès aux capteurs de mouvement a été refusé. Dans Chrome : touchez le cadenas à gauche de l'adresse › Autorisations › Capteurs de mouvement › Autoriser, puis rechargez la page.");return}
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('nocam');
+    const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+    v.srcObject=s;await v.play().catch(()=>{});
+    track=s.getVideoTracks()[0];
+    const c=track.getCapabilities?track.getCapabilities():{};
+    if(c.zoom&&c.zoom.max>c.zoom.min){hwZoom=c.zoom;const zr=$('zr');zr.min=c.zoom.min;zr.max=Math.min(c.zoom.max,10);zr.step=c.zoom.step||0.1;zr.value=track.getSettings().zoom||c.zoom.min}
+  }catch(e){
+    err.innerHTML='';err.textContent=(location.protocol!=='https:'&&location.hostname!=='localhost')?"La caméra ne fonctionne que si la page est ouverte en https://.":"Impossible d'ouvrir la caméra. Autorisez l'accès à la caméra pour ce site, puis réessayez.";
+    err.style.display='block';return;
+  }
+  $('start').style.display='none';
+  setTimeout(()=>{if(!have){warn.textContent='Aucun capteur de mouvement détecté sur cet appareil';warn.style.display='block'}},1500);
+}
+$('go').addEventListener('click',start);
+
+function toggle(btn,el,flag){btn.classList.toggle('act',flag);el.classList.toggle('off',!flag)}
+$('bH').addEventListener('click',()=>{showH=!showH;toggle($('bH'),lh,showH)});
+$('bV').addEventListener('click',()=>{showV=!showV;toggle($('bV'),lv,showV)});
+$('bZ').addEventListener('click',()=>{const r=$('zoomRow');r.classList.toggle('on');$('bZ').classList.toggle('act',r.classList.contains('on'))});
+$('bC').addEventListener('click',()=>{
+  if(Math.abs(offset)>0.001){offset=0;$('bC').classList.remove('act');return}
+  offset=roll;$('bC').classList.add('act');
+});
+$('zr').addEventListener('input',e=>{
+  const z=parseFloat(e.target.value);
+  $('zval').textContent=fmt(z)+'×';
+  if(hwZoom&&track){track.applyConstraints({advanced:[{zoom:z}]}).catch(()=>{hwZoom=null;setDigital(z)})}
+  else setDigital(z);
+});
+function setDigital(z){zoom=z;v.style.transform=`scale(${z})`}
+
+// déplacer la croix
+let drag=null,lastTap=0;
+const stage=$('stage');
+stage.addEventListener('pointerdown',e=>{
+  if(e.target.closest('#bar'))return;
+  const now=Date.now();
+  if(now-lastTap<300){cx=cy=0;lastTap=0;return}
+  lastTap=now;drag={x:e.clientX-cx,y:e.clientY-cy};
+});
+stage.addEventListener('pointermove',e=>{if(drag){cx=e.clientX-drag.x;cy=e.clientY-drag.y}});
+addEventListener('pointerup',()=>drag=null);addEventListener('pointercancel',()=>drag=null);
+
+// capture
+function capture(){
+  if(!v.videoWidth)return;
+  const W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,3);
+  const c=document.createElement('canvas');c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);
+  const g=c.getContext('2d');g.scale(dpr,dpr);
+  const vw=v.videoWidth,vh=v.videoHeight,s=Math.max(W/vw,H/vh)*zoom;
+  const sw=W/s,sh=H/s;
+  g.drawImage(v,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,W,H);
+  const r=roll-offset,L=Math.hypot(W,H)*2;
+  g.save();g.translate(W/2+cx,H/2+cy);g.rotate(-r*Math.PI/180);
+  g.strokeStyle='#ff2b2b';g.lineWidth=2;g.shadowColor='#ff2b2b';g.shadowBlur=10;
+  g.beginPath();if(showH){g.moveTo(-L,0);g.lineTo(L,0)}if(showV){g.moveTo(0,-L);g.lineTo(0,L)}g.stroke();
+  g.restore();
+  const txt=ang.textContent+'  ·  '+new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
+  g.font='600 16px system-ui,sans-serif';const tw=g.measureText(txt).width;
+  g.fillStyle='rgba(0,0,0,.55)';g.fillRect(12,H-44,tw+20,32);g.fillStyle='#fff';g.fillText(txt,22,H-22);
+  const f=$('flash');f.style.opacity=.8;setTimeout(()=>f.style.opacity=0,120);
+  c.toBlob(b=>{lastBlob=b;$('si').src=URL.createObjectURL(b);$('shot').style.display='flex'},'image/jpeg',0.92);
+}
+$('bS').addEventListener('click',capture);
+$('sClose').addEventListener('click',()=>{$('shot').style.display='none'});
+$('sSave').addEventListener('click',async()=>{
+  if(!lastBlob)return;
+  const name='niveau-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.jpg';
+  const file=new File([lastBlob],name,{type:'image/jpeg'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Niveau laser'});return}}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(lastBlob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+});
+
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
