@@ -126,6 +126,62 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transfor
 #lRead b.lvl{color:var(--ok)}
 #lRead em{font-style:normal;font-size:16px;font-weight:600;color:#d8d8de;white-space:nowrap}
 #lCal{padding:10px 18px;font-size:15px;background:#1f1f23;border:1px solid #333}
+.view.cam{padding:0;background:#000;justify-content:flex-start}
+.view.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ov{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.tophud{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%);background:var(--ui);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:16px;padding:8px 16px;text-align:center;pointer-events:none;max-width:calc(100% - 130px)}
+.tophud b{display:block;font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.tophud small{font-size:12px;opacity:.8}
+.cross{position:absolute;left:50%;top:50%;width:60px;height:60px;transform:translate(-50%,-50%);background:linear-gradient(var(--laser),var(--laser)) center/2px 100% no-repeat,linear-gradient(var(--laser),var(--laser)) center/100% 2px no-repeat;filter:drop-shadow(0 0 3px var(--laser));pointer-events:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:rgba(11,11,12,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px 22px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);display:grid;gap:12px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res span,.stats span{display:block;font-size:13px;color:#9a9aa2}
+.res b{font-size:30px;font-variant-numeric:tabular-nums}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fields label,.cust{font-size:13px;color:#9a9aa2;display:grid;gap:4px}
+.fields input,.cust input{font:16px system-ui;padding:10px 12px;border-radius:12px;border:1px solid #333;background:#1a1a1d;color:#fff;width:100%}
+.row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.row2 .cta{flex:1 1 0;padding:13px 14px;font-size:15px;min-width:0}
+.cta.on{background:var(--laser)}
+.sheet small,.hint{font-size:13px;color:#9a9aa2;text-align:center;max-width:32em}
+#vRuler{padding:0;background:#f4f1ea;color:#111}
+#vRuler .home{left:auto;right:calc(env(safe-area-inset-right) + 10px);background:#111}
+#rC{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#rRead{position:absolute;right:16px;top:50%;transform:translateY(-50%);text-align:right;display:grid;gap:8px;justify-items:end;pointer-events:none}
+#rRead b{font-size:clamp(34px,10vw,56px);font-variant-numeric:tabular-nums;color:#c8130c;line-height:1}
+#rRead small{color:#555;font-size:13px}
+#rRead .cta{pointer-events:auto;font-size:14px;padding:10px 16px}
+#rCalBox{position:absolute;inset:0;background:#f4f1ea;display:none;flex-direction:column;gap:16px;padding:0;color:#111}
+#rCalBox.on{display:flex}
+#rCalBox p{margin:0;padding:0 16px;font-size:15px;order:2}
+#card{order:1;border:2px solid #c8130c;border-top:0;border-left:0;background:rgba(200,19,12,.08);border-radius:0 0 10px 0}
+#rSl{order:3;margin:0 16px;accent-color:#c8130c}
+#rCalBox .row2{order:4;padding:0 16px}
+#gauge{width:min(80vw,340px);overflow:visible}
+#chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:420px}
+#chips button{font:600 15px system-ui;padding:9px 14px;border-radius:999px;border:1px solid #333;background:#1a1a1d;color:#fff;cursor:pointer}
+#chips button.on{background:var(--laser);border-color:var(--laser)}
+.cust{grid-template-columns:auto 110px;align-items:center}
+#aV.lvl{color:var(--ok)}
+#sBar{width:min(90vw,460px);height:18px;border-radius:9px;background:#1a1a1d;overflow:hidden}
+#sFill{display:block;height:100%;width:0;background:linear-gradient(90deg,#22e05a 0,#22e05a 55%,#ffb020 70%,#ff2b2b 85%);background-size:min(90vw,460px) 100%;transition:width .1s}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(90vw,460px);text-align:center}
+.stats b{font-size:24px;font-variant-numeric:tabular-nums}
+#sC{width:min(90vw,460px);height:120px;background:#121214;border-radius:12px}
+#vAR h2{margin:0;font-size:32px}#vAR p{max-width:30em;text-align:center;opacity:.85;margin:0}
+#arUI{position:fixed;inset:0;display:none;z-index:9}
+#arC{position:absolute;inset:0;width:100%;height:100%}
+.arbar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 12px calc(env(safe-area-inset-bottom) + 16px)}
+.arbar .cta{flex:1;padding:14px 8px;font-size:15px}
+#modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#modes .mode{grid-template-columns:1fr;grid-template-rows:auto;justify-items:start;row-gap:6px;padding:12px 14px}
+#modes .mode svg{grid-row:auto;width:34px;height:34px}
+#modes .mode b{font-size:16px}#modes .mode small{font-size:12px}
+#modes .mode[data-m=laser]{grid-column:1/-1;grid-template-columns:44px 1fr;justify-items:stretch}
+#modes .mode[data-m=laser] svg{grid-row:1/3;width:40px;height:40px}
+#modes .mode.hide{display:none}
+#start{justify-content:flex-start;overflow-y:auto;touch-action:pan-y;padding-top:calc(env(safe-area-inset-top) + 28px)}
+#start #logo{width:64px;height:64px;flex:none}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
 </style>
 </head>
@@ -148,17 +204,67 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transfor
     </div>
   </div>
 </div>
-<div id="vCompass" class="view">
+<div id="vCompass" class="view" data-m="compass">
   <button class="home" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="big-read"><div id="cv">—</div><div class="sm" id="cv2">Tenez le téléphone à plat ou pointez la caméra</div></div>
   <div id="dial"><div id="lub"></div><div id="rose"></div></div>
 </div>
-<div id="vLevel" class="view">
+<div id="vLevel" class="view" data-m="level">
   <button class="home" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="tube th"><div class="liq"><i class="mk"></i><i class="mk"></i><div class="bb" id="bX"></div></div></div>
   <div class="tube tv"><div class="liq"><i class="mk"></i><i class="mk"></i><div class="bb" id="bY"></div></div></div>
   <div id="circBox"><div id="vial"><div class="disk" id="disk"><i class="cr"></i><i class="ring" style="--w:calc(17% + 16.6%)"></i><i class="ring r2" style="--w:calc(17% + 41.5%)"></i><span class="lab" id="lab2">2°</span><span class="lab" id="lab5">5°</span><div id="bub"></div></div></div></div>
   <div id="lRead"><div><span>Latéral</span><b id="rx">0,0°</b><em id="cx">0,0 cm/m</em></div><div><span>Avant / arrière</span><b id="ry">0,0°</b><em id="cy">0,0 cm/m</em></div><button class="cta sec" id="lCal">Calibrer</button></div>
+</div>
+<div class="view cam" data-m="prot">
+  <video playsinline muted autoplay></video><canvas class="ov" id="pC"></canvas>
+  <button class="home" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="tophud"><b id="pA">0,0°</b><small>Faites glisser les 3 points sur l'image</small></div>
+</div>
+<div class="view cam" data-m="height">
+  <video playsinline muted autoplay></video><div class="cross"></div>
+  <button class="home" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="tophud"><b id="hE">0,0°</b><small>Angle de visée</small></div>
+  <div class="sheet">
+    <div class="res"><div><span>Hauteur</span><b id="hH">—</b></div><div><span>Distance</span><b id="hD">—</b></div></div>
+    <div class="fields"><label>Distance à l'objet (m)<input id="hDist" inputmode="decimal" placeholder="facultatif"></label><label>Hauteur du téléphone (m)<input id="hCam" inputmode="decimal" value="1,50"></label></div>
+    <div class="row2"><button class="cta sec" id="hBase">1. Viser la base</button><button class="cta sec" id="hTop">2. Viser le sommet</button></div>
+    <small id="hMsg">Visez le pied de l'objet avec la croix, puis son sommet. Sans distance, elle est calculée avec la hauteur du téléphone.</small>
+  </div>
+</div>
+<div class="view" data-m="ruler" id="vRuler">
+  <canvas id="rC"></canvas>
+  <button class="home" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="rRead"><b id="rV">0,0 cm</b><small>Faites glisser le trait rouge</small><button class="cta sec" id="rCal">Calibrer avec une carte</button></div>
+  <div id="rCalBox"><p>Posez une carte bancaire (ou carte Vitale) sur l'écran, contre le coin en haut à gauche, puis ajustez le curseur jusqu'à ce que le rectangle ait la même largeur que la carte.</p><div id="card"></div><input type="range" id="rSl" min="3" max="12" step="0.01"><div class="row2"><button class="cta" id="rOk">Valider</button><button class="cta sec" id="rNo">Annuler</button></div></div>
+</div>
+<div class="view" data-m="angle" id="vAngle">
+  <button class="home" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <svg id="gauge" viewBox="-10 -10 220 220"></svg>
+  <div class="big-read"><div id="aV">0,0°</div><div class="sm" id="aD">Cible 45° · écart —</div></div>
+  <div id="chips"></div>
+  <div class="row2"><label class="cust">Autre angle<input id="aC" inputmode="decimal" placeholder="ex. 37,5"></label><button class="cta sec" id="aHold">Figer</button></div>
+  <small class="hint">Posez la tranche du téléphone sur la surface à mesurer.</small>
+</div>
+<div class="view" data-m="sound" id="vSound">
+  <button class="home" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="big-read"><div id="sV">—</div><div class="sm" id="sL">dB (approximatif)</div></div>
+  <div id="sBar"><i id="sFill"></i></div>
+  <div class="stats"><div><span>Min</span><b id="sMin">—</b></div><div><span>Moyenne</span><b id="sAvg">—</b></div><div><span>Max</span><b id="sMax">—</b></div></div>
+  <canvas id="sC"></canvas>
+  <div class="row2"><button class="cta sec" id="sM">− 1 dB</button><button class="cta sec" id="sR">Remettre à zéro</button><button class="cta sec" id="sP">+ 1 dB</button></div>
+  <small class="hint" id="sO">Le micro du téléphone n'est pas calibré : comptez quelques dB d'écart. Réglage : +0 dB</small>
+</div>
+<div class="view" data-m="ar" id="vAR">
+  <button class="home" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <h2>Mètre AR</h2>
+  <p>Le téléphone repère les surfaces avec la caméra. Visez un point avec le réticule, touchez « Ajouter un point », puis visez le point suivant. La précision est de l'ordre de quelques centimètres.</p>
+  <button class="cta" id="arGo">Lancer la mesure</button>
+  <small class="hint" id="arErr"></small>
+</div>
+<div id="arUI"><canvas id="arC"></canvas>
+  <div class="tophud"><b id="arT">0,0 cm</b><small id="arS">Bougez lentement le téléphone pour détecter les surfaces</small></div>
+  <div class="arbar"><button class="cta sec" id="arU">Annuler</button><button class="cta" id="arA">Ajouter un point</button><button class="cta sec" id="arX">Quitter</button></div>
 </div>
 <div id="flash"></div>
 <div id="start">
@@ -168,6 +274,12 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transfor
     <button class="mode" data-m="laser"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18" stroke="#ff2b2b"/><circle cx="12" cy="12" r="6"/></svg><b>Laser</b><small>Caméra avec traits de niveau</small></button>
     <button class="mode" data-m="compass"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 4l3 8h-6z" fill="#ff2b2b" stroke="#ff2b2b"/><path d="M12 20l3-8h-6z"/></svg><b>Boussole</b><small>Plein écran</small></button>
     <button class="mode" data-m="level"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="4"/><circle cx="12" cy="12" r="2.2" fill="#c8f04a" stroke="#c8f04a"/></svg><b>Niveau à bulle</b><small>Plein écran</small></button>
+    <button class="mode" data-m="angle"><svg viewBox="0 0 24 24"><path d="M3 20h18M3 20L17 6"/><path d="M9 20a6 6 0 0 0-1.8-4.2" stroke="#ff2b2b"/></svg><b>Report d'angle</b><small>Atteindre un angle cible</small></button>
+    <button class="mode" data-m="prot"><svg viewBox="0 0 24 24"><path d="M4 18L12 6l8 12" stroke="#ff2b2b"/><path d="M9 11a4 4 0 0 0 6 0"/></svg><b>Rapporteur</b><small>Angle sur la photo</small></button>
+    <button class="mode" data-m="height"><svg viewBox="0 0 24 24"><path d="M6 21V4M3 7l3-3 3 3M3 18l3 3 3-3"/><path d="M14 21V9l3-5 3 5v12z" stroke="#ff2b2b"/></svg><b>Hauteur</b><small>Viser la base et le sommet</small></button>
+    <button class="mode" data-m="ruler"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="1"/><path d="M7 6h4M7 10h3M7 14h4M7 18h3" stroke="#ff2b2b"/></svg><b>Règle</b><small>En cm sur l'écran</small></button>
+    <button class="mode" data-m="sound"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" stroke="#ff2b2b"/></svg><b>Sonomètre</b><small>Niveau sonore en dB</small></button>
+    <button class="mode" data-m="ar"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 15l8-6" stroke="#ff2b2b"/><circle cx="8" cy="15" r="1.5" fill="#fff"/><circle cx="16" cy="9" r="1.5" fill="#fff"/></svg><b>Mètre AR</b><small>Mesurer dans l'espace</small></button>
   </div>
   <p id="err"></p>
 </div>
@@ -216,6 +328,7 @@ function frame(){
   }
   if(haveH&&mode==='compass'){heading=(Math.atan2(hx,hy)*180/Math.PI+360)%360;$('rose').style.transform=`rotate(${-heading}deg)`;$('cv').textContent=Math.round(heading)%360+'° '+card(heading);$('cv2').textContent=NAMES[Math.round(heading/45)%8]}
   else if(haveH)heading=(Math.atan2(hx,hy)*180/Math.PI+360)%360;
+  if(mode&&hooks[mode])hooks[mode]();
   requestAnimationFrame(frame);
 }
 const NAMES=['Nord','Nord-Est','Est','Sud-Est','Sud','Sud-Ouest','Ouest','Nord-Ouest'];
@@ -300,24 +413,31 @@ async function camera(){
   return true;
 }
 function stopCam(){if(v.srcObject){v.srcObject.getTracks().forEach(t=>t.stop());v.srcObject=null}track=null;torch=false;$('bT').classList.remove('act');$('bT').classList.add('hide')}
+const CAM=['laser','prot','height'],ROT=['level','angle','ruler'];
 async function go(m){
-  if(!sensorsOn&&!(await sensors()))return;
-  if(m==='laser'&&!(await camera()))return;
+  if(!['ruler','sound','ar'].includes(m)&&!sensorsOn&&!(await sensors()))return;
+  if(CAM.includes(m)&&!(await camera()))return;
+  if(m==='sound'&&!(await startSound())){}
   mode=m;$('start').style.display='none';
-  $('vCompass').classList.toggle('on',m==='compass');$('vLevel').classList.toggle('on',m==='level');
+  document.querySelectorAll('.view').forEach(x=>{x.classList.toggle('on',x.dataset.m===m);const vd=x.querySelector('video');if(vd&&x.dataset.m===m){vd.srcObject=v.srcObject;vd.play().catch(()=>{})}});
+  if(m==='angle')chips();
+  if(m==='sound')sReset();
+  if(m==='height'){hB=hT=null;hCalc()}
   if(m!=='laser')try{if(!isFs()&&fsEl.requestFullscreen)fsEl.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}
-  if(m==='level'){try{screen.orientation.lock('portrait').catch(()=>{})}catch(e){}}
+  if(ROT.includes(m)){try{screen.orientation.lock('portrait').catch(()=>{})}catch(e){}}
   fitLevel();
   setTimeout(()=>{if(!have){warn.textContent='Aucun capteur de mouvement détecté sur cet appareil';warn.style.display='block';$('rx').textContent='—';$('ry').textContent='—'}},1500);
 }
 function fitLevel(){
-  const el=$('vLevel');let a=screenAngle();a=((a%360)+360)%360;
-  if(mode==='level'&&(a===90||a===270))el.style.cssText=`inset:auto;left:50%;top:50%;width:${innerHeight}px;height:${innerWidth}px;transform:translate(-50%,-50%) rotate(${-a}deg)`;
-  else el.style.cssText='';
+  let a=screenAngle();a=((a%360)+360)%360;
+  document.querySelectorAll('.view').forEach(el=>{
+    if(el.dataset.m===mode&&ROT.includes(mode)&&(a===90||a===270))el.style.cssText=`inset:auto;left:50%;top:50%;width:${innerHeight}px;height:${innerWidth}px;transform:translate(-50%,-50%) rotate(${-a}deg)`;
+    else el.style.cssText='';
+  });
 }
 addEventListener('resize',fitLevel);
 if(screen.orientation)screen.orientation.addEventListener('change',fitLevel);else addEventListener('orientationchange',fitLevel);
-function home(){try{screen.orientation.unlock()}catch(e){}stopCam();mode=null;fitLevel();document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('start').style.display='flex'}
+function home(){try{screen.orientation.unlock()}catch(e){}stops.forEach(f=>{try{f()}catch(e){}});document.querySelectorAll('.view video').forEach(x=>x.srcObject=null);stopCam();mode=null;fitLevel();document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('start').style.display='flex'}
 document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>go(b.dataset.m)));
 document.querySelectorAll('.home').forEach(b=>b.addEventListener('click',home));
 
@@ -384,6 +504,167 @@ $('sSave').addEventListener('click',async()=>{
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Niveau laser'});return}}catch(e){if(e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(lastBlob);a.download=name;document.body.appendChild(a);a.click();a.remove();
 });
+
+// ===== Outils supplémentaires =====
+const hooks={},stops=[];
+const store={get(k,d){try{const v=localStorage.getItem('nl-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('nl-'+k,JSON.stringify(v))}catch(e){}}};
+const num=s=>{const n=parseFloat(String(s).replace(',','.'));return isFinite(n)?n:null};
+const D=Math.PI/180;
+function fitCanvas(c){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,3);if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return [g,r.width,r.height]}
+
+// --- Rapporteur ---
+const pC=$('pC');let pP=[{x:.25,y:.62},{x:.5,y:.42},{x:.78,y:.62}],pDrag=-1;
+pC.addEventListener('pointerdown',e=>{const r=pC.getBoundingClientRect();let best=-1,bd=48;pP.forEach((p,i)=>{const d=Math.hypot(p.x*r.width-(e.clientX-r.left),p.y*r.height-(e.clientY-r.top));if(d<bd){bd=d;best=i}});pDrag=best;if(best>=0)pC.setPointerCapture(e.pointerId)});
+pC.addEventListener('pointermove',e=>{if(pDrag<0)return;const r=pC.getBoundingClientRect();pP[pDrag]={x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))}});
+pC.addEventListener('pointerup',()=>pDrag=-1);
+hooks.prot=()=>{
+  const [g,W,H]=fitCanvas(pC);g.clearRect(0,0,W,H);
+  const P=pP.map(p=>({x:p.x*W,y:p.y*H})),[A,B,C]=P;
+  let a1=Math.atan2(A.y-B.y,A.x-B.x),a2=Math.atan2(C.y-B.y,C.x-B.x),da=a2-a1;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
+  const deg=Math.abs(da)/D;$('pA').textContent=fmt(deg)+'°';
+  g.lineCap='round';g.shadowColor='#ff2b2b';g.shadowBlur=8;g.strokeStyle='#ff2b2b';g.lineWidth=3;
+  g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.lineTo(C.x,C.y);g.stroke();
+  g.shadowBlur=0;g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(B.x,B.y,42,a1,a1+da,da<0);g.stroke();
+  const mid=a1+da/2;g.font='700 16px system-ui';g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+  g.fillStyle='rgba(0,0,0,.6)';const tx=B.x+Math.cos(mid)*70,ty=B.y+Math.sin(mid)*70;g.beginPath();g.roundRect?g.roundRect(tx-34,ty-14,68,28,10):g.rect(tx-34,ty-14,68,28);g.fill();g.fillStyle='#fff';g.fillText(fmt(deg)+'°',tx,ty);
+  P.forEach((p,i)=>{g.beginPath();g.arc(p.x,p.y,i===1?12:10,0,7);g.fillStyle='rgba(255,43,43,.35)';g.fill();g.lineWidth=2.5;g.strokeStyle='#fff';g.stroke()});
+};
+
+// --- Hauteur ---
+let hB=null,hT=null;
+const elev=()=>{const G=Math.hypot(gx,gy,gz)||9.8;return Math.asin(Math.max(-1,Math.min(1,-gz/G)))/D};
+hooks.height=()=>{$('hE').textContent=fmt(elev())+'°'};
+function hCalc(){
+  $('hBase').classList.toggle('on',hB!==null);$('hTop').classList.toggle('on',hT!==null);
+  if(hB===null||hT===null){$('hH').textContent='—';$('hD').textContent='—';return}
+  let d=num($('hDist').value),msg='';const hc=num($('hCam').value);
+  if(d===null){if(hB>=-0.5||hc===null){$('hMsg').textContent="La base doit être visée vers le bas, ou indiquez la distance à l'objet.";$('hH').textContent='—';$('hD').textContent='—';return}d=hc/Math.tan(-hB*D)}
+  const H=d*(Math.tan(hT*D)-Math.tan(hB*D));
+  $('hH').textContent=fmt(H,2)+' m';$('hD').textContent=fmt(d,2)+' m';$('hMsg').textContent='Base '+fmt(hB)+'°, sommet '+fmt(hT)+'°. Touchez un bouton pour reviser.';
+}
+$('hBase').addEventListener('click',()=>{hB=elev();hCalc()});
+$('hTop').addEventListener('click',()=>{hT=elev();hCalc()});
+$('hDist').addEventListener('input',hCalc);$('hCam').addEventListener('input',hCalc);
+
+// --- Règle ---
+let pxmm=store.get('pxmm',6.3),rY=null,rDrag=false;const rC=$('rC');
+function drawRuler(){
+  const [g,W,H]=fitCanvas(rC);g.clearRect(0,0,W,H);
+  g.fillStyle='#111';g.font='600 13px system-ui';g.textBaseline='middle';
+  for(let mm=0;mm*pxmm<=H;mm++){const y=mm*pxmm,L=mm%10===0?34:mm%5===0?22:13;g.fillRect(0,y,L,1);if(mm%10===0&&mm>0)g.fillText(mm/10,40,y)}
+  for(let mm=0;mm*pxmm<=H;mm++){const y=mm*pxmm,L=mm%10===0?34:mm%5===0?22:13;g.fillRect(W-L,y,L,1)}
+  if(rY===null)rY=Math.round(H*0.45/pxmm)*pxmm;
+  g.fillStyle='#c8130c';g.fillRect(0,rY-1,W,2);g.fillStyle='rgba(200,19,12,.08)';g.fillRect(0,0,W,rY);
+  $('rV').textContent=fmt(rY/pxmm/10,1)+' cm';
+}
+rC.addEventListener('pointerdown',e=>{rDrag=true;rC.setPointerCapture(e.pointerId);rMove(e)});
+rC.addEventListener('pointermove',e=>{if(rDrag)rMove(e)});rC.addEventListener('pointerup',()=>rDrag=false);
+function rMove(e){const r=rC.getBoundingClientRect();rY=Math.max(0,Math.min(r.height,e.clientY-r.top));rY=Math.round(rY/(pxmm/2))*(pxmm/2);drawRuler()}
+const cardEl=$('card'),rSl=$('rSl');
+function cardSize(){cardEl.style.width=(85.6*rSl.value)+'px';cardEl.style.height=(53.98*rSl.value)+'px'}
+$('rCal').addEventListener('click',()=>{rSl.value=pxmm;cardSize();$('rCalBox').classList.add('on')});
+rSl.addEventListener('input',cardSize);
+$('rOk').addEventListener('click',()=>{pxmm=parseFloat(rSl.value);store.set('pxmm',pxmm);rY=null;$('rCalBox').classList.remove('on');drawRuler()});
+$('rNo').addEventListener('click',()=>$('rCalBox').classList.remove('on'));
+hooks.ruler=()=>{const c=rC;if(c._w!==c.clientWidth||c._h!==c.clientHeight){c._w=c.clientWidth;c._h=c.clientHeight;drawRuler()}};
+
+// --- Report d'angle ---
+let aT=store.get('aT',45),aHeld=null,aWas=false;
+const TG=[0,15,22.5,30,45,60,90];
+function chips(){$('chips').innerHTML=TG.map(t=>`<button data-t="${t}" class="${t===aT?'on':''}">${fmt(t,t%1?1:0)}°</button>`).join('')}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;aT=parseFloat(b.dataset.t);$('aC').value='';store.set('aT',aT);chips()});
+$('aC').addEventListener('input',()=>{const n=num($('aC').value);if(n!==null&&n>=0&&n<=90){aT=n;store.set('aT',aT);chips()}});
+$('aHold').addEventListener('click',()=>{aHeld=aHeld===null?curAngle():null;$('aHold').textContent=aHeld===null?'Figer':'Reprendre';$('aHold').classList.toggle('on',aHeld!==null)});
+const curAngle=()=>{let a=Math.abs(Math.atan2(-gx,gy)/D);if(a>90)a=180-a;return a};
+const gauge=$('gauge');
+function drawGauge(a){
+  const R=180,ox=10,oy=190,pt=(d,r)=>[ox+r*Math.cos(d*D),oy-r*Math.sin(d*D)];
+  let h=`<path d="M${ox} ${oy}L${ox+R} ${oy}A${R} ${R} 0 0 0 ${ox} ${oy-R}Z" fill="#141416" stroke="#2a2a2e"/>`;
+  for(let d=0;d<=90;d+=5){const [x1,y1]=pt(d,R),[x2,y2]=pt(d,R-(d%15===0?16:8));h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#777" stroke-width="${d%15===0?2:1}"/>`;if(d%15===0){const [tx,ty]=pt(d,R-30);h+=`<text x="${tx}" y="${ty}" fill="#aaa" font-size="11" text-anchor="middle" dominant-baseline="middle">${d}</text>`}}
+  const [tx,ty]=pt(aT,R+6);h+=`<circle cx="${tx}" cy="${ty}" r="6" fill="#fff"/>`;
+  const [nx,ny]=pt(a,R-4);const ok=Math.abs(a-aT)<0.3;h+=`<line x1="${ox}" y1="${oy}" x2="${nx}" y2="${ny}" stroke="${ok?'#22e05a':'#ff2b2b'}" stroke-width="4" stroke-linecap="round"/><circle cx="${ox}" cy="${oy}" r="7" fill="#ff2b2b"/>`;
+  gauge.innerHTML=h;
+}
+hooks.angle=()=>{
+  if(!have)return;const a=aHeld!==null?aHeld:curAngle(),d=a-aT,ok=Math.abs(d)<0.3;
+  $('aV').textContent=fmt(a)+'°';$('aV').classList.toggle('lvl',ok);
+  $('aD').textContent='Cible '+fmt(aT,aT%1?1:0)+'° · écart '+(d>0?'+':'')+fmt(d)+'°';
+  if(ok&&!aWas&&navigator.vibrate)try{navigator.vibrate(60)}catch(e){}
+  aWas=ok;drawGauge(a);
+};
+
+// --- Sonomètre ---
+let sCtx=null,sStream=null,sAn=null,sBuf=null,sOff=store.get('soff',0),sDb=null,sMinV=Infinity,sMaxV=-Infinity,sSum=0,sN=0,sHist=[];
+async function startSound(){
+  try{sStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){$('sL').textContent="Accès au micro refusé. Autorisez le micro pour ce site.";return false}
+  sCtx=new (window.AudioContext||window.webkitAudioContext)();const src=sCtx.createMediaStreamSource(sStream);sAn=sCtx.createAnalyser();sAn.fftSize=2048;src.connect(sAn);sBuf=new Float32Array(sAn.fftSize);
+  return true;
+}
+function stopSound(){if(sStream)sStream.getTracks().forEach(t=>t.stop());if(sCtx)sCtx.close().catch(()=>{});sStream=sCtx=sAn=null}
+stops.push(stopSound);
+function sReset(){sMinV=Infinity;sMaxV=-Infinity;sSum=0;sN=0;sHist=[]}
+$('sR').addEventListener('click',sReset);
+const sOffTxt=()=>{$('sO').textContent="Le micro du téléphone n'est pas calibré : comptez quelques dB d'écart. Réglage : "+(sOff>=0?'+':'')+sOff+' dB'};
+$('sM').addEventListener('click',()=>{sOff--;store.set('soff',sOff);sOffTxt()});$('sP').addEventListener('click',()=>{sOff++;store.set('soff',sOff);sOffTxt()});sOffTxt();
+hooks.sound=()=>{
+  if(!sAn)return;sAn.getFloatTimeDomainData(sBuf);let s=0;for(let i=0;i<sBuf.length;i++)s+=sBuf[i]*sBuf[i];
+  const rms=Math.sqrt(s/sBuf.length),db=Math.max(0,20*Math.log10(rms+1e-9)+94+sOff);
+  sDb=sDb===null?db:sDb+(db-sDb)*0.2;sN++;if(sN>15){sMinV=Math.min(sMinV,sDb);sMaxV=Math.max(sMaxV,sDb);sSum+=sDb}
+  $('sV').textContent=Math.round(sDb)+' dB';
+  $('sL').textContent=sDb<35?'Très calme':sDb<55?'Calme':sDb<70?'Conversation':sDb<85?'Bruyant':sDb<100?'Très bruyant : protégez-vous si ça dure':'Dangereux';
+  $('sFill').style.width=Math.min(100,sDb/120*100)+'%';
+  $('sMin').textContent=Math.round(sMinV);$('sMax').textContent=Math.round(sMaxV);$('sAvg').textContent=sN>15?Math.round(sSum/(sN-15)):'—';if(sN<=15){$('sMin').textContent=$('sMax').textContent='—'}
+  sHist.push(sDb);if(sHist.length>240)sHist.shift();
+  const [g,W,H]=fitCanvas($('sC'));g.clearRect(0,0,W,H);
+  g.strokeStyle='#2a2a2e';g.lineWidth=1;g.font='10px system-ui';g.fillStyle='#666';
+  [30,60,90].forEach(v=>{const y=H-v/120*H;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();g.fillText(v,4,y-3)});
+  g.strokeStyle='#ff2b2b';g.lineWidth=2;g.beginPath();sHist.forEach((v,i)=>{const x=W-(sHist.length-1-i)*W/240,y=H-v/120*H;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+};
+
+// --- Mètre AR ---
+let arS=null,arPts=[],arCur=null;
+const arCard=document.querySelector('.mode[data-m=ar]');
+if(arCard){arCard.classList.add('hide');if(navigator.xr&&navigator.xr.isSessionSupported)navigator.xr.isSessionSupported('immersive-ar').then(ok=>{if(ok)arCard.classList.remove('hide')}).catch(()=>{})}
+const dist3=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
+const fmtLen=m=>m<1?fmt(m*100,1)+' cm':fmt(m,2)+' m';
+function arTotal(){let t=0;for(let i=1;i<arPts.length;i++)t+=dist3(arPts[i-1],arPts[i]);return t}
+$('arGo').addEventListener('click',async()=>{
+  $('arErr').textContent='';
+  try{
+    const s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test','dom-overlay'],domOverlay:{root:$('arUI')}});
+    arS=s;arPts=[];arCur=null;
+    const c=document.createElement('canvas'),gl=c.getContext('webgl',{xrCompatible:true});
+    if(gl.makeXRCompatible)await gl.makeXRCompatible();
+    s.updateRenderState({baseLayer:new XRWebGLLayer(s,gl)});
+    const ref=await s.requestReferenceSpace('local'),vs=await s.requestReferenceSpace('viewer'),hts=await s.requestHitTestSource({space:vs});
+    $('arUI').style.display='block';
+    s.addEventListener('end',()=>{try{hts.cancel()}catch(e){}arS=null;$('arUI').style.display='none'});
+    const ov=$('arC');
+    const onF=(t,f)=>{
+      if(!arS)return;s.requestAnimationFrame(onF);
+      const L=s.renderState.baseLayer;gl.bindFramebuffer(gl.FRAMEBUFFER,L.framebuffer);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      const pose=f.getViewerPose(ref);if(!pose)return;const view=pose.views[0];
+      const hr=f.getHitTestResults(hts);arCur=hr.length?hr[0].getPose(ref).transform.position:null;
+      const P=view.projectionMatrix,V=view.transform.inverse.matrix;
+      const [g,W,H]=fitCanvas(ov);g.clearRect(0,0,W,H);
+      const proj=p=>{const x=V[0]*p.x+V[4]*p.y+V[8]*p.z+V[12],y=V[1]*p.x+V[5]*p.y+V[9]*p.z+V[13],z=V[2]*p.x+V[6]*p.y+V[10]*p.z+V[14],w=V[3]*p.x+V[7]*p.y+V[11]*p.z+V[15];
+        const cx=P[0]*x+P[4]*y+P[8]*z+P[12]*w,cy=P[1]*x+P[5]*y+P[9]*z+P[13]*w,cw=P[3]*x+P[7]*y+P[11]*z+P[15]*w;if(cw<=0)return null;return {x:(cx/cw+1)/2*W,y:(1-cy/cw)/2*H}};
+      const all=arPts.slice();if(arCur&&arPts.length)all.push(arCur);
+      g.lineWidth=3;g.strokeStyle='#ff2b2b';g.shadowColor='#ff2b2b';g.shadowBlur=6;g.font='700 15px system-ui';g.textAlign='center';g.textBaseline='middle';
+      for(let i=1;i<all.length;i++){const a=proj(all[i-1]),b=proj(all[i]);if(!a||!b)continue;g.setLineDash(i===all.length-1&&arCur&&i>=arPts.length?[8,6]:[]);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+        const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2},txt=fmtLen(dist3(all[i-1],all[i]));g.shadowBlur=0;g.fillStyle='rgba(0,0,0,.65)';const tw=g.measureText(txt).width+16;g.fillRect(m.x-tw/2,m.y-14,tw,28);g.fillStyle='#fff';g.fillText(txt,m.x,m.y);g.shadowBlur=6}
+      g.setLineDash([]);arPts.forEach(p=>{const q=proj(p);if(q){g.beginPath();g.arc(q.x,q.y,7,0,7);g.fillStyle='#fff';g.fill()}});
+      if(arCur){const q=proj(arCur);if(q){g.shadowBlur=0;g.lineWidth=2.5;g.strokeStyle='#fff';g.beginPath();g.arc(q.x,q.y,16,0,7);g.stroke();g.beginPath();g.arc(q.x,q.y,3,0,7);g.fillStyle='#ff2b2b';g.fill()}}
+      $('arS').textContent=arCur?(arPts.length?'Segment en cours : '+fmtLen(dist3(arPts[arPts.length-1],arCur)):'Visez le premier point puis touchez « Ajouter un point »'):'Bougez lentement le téléphone pour détecter les surfaces';
+      $('arT').textContent=fmtLen(arTotal());
+    };
+    s.requestAnimationFrame(onF);
+  }catch(e){$('arErr').textContent="Impossible de lancer la réalité augmentée sur ce téléphone ("+(e&&e.message||e)+"). Il faut Chrome sur Android avec les Services Google Play pour la RA."}
+});
+$('arA').addEventListener('click',()=>{if(arCur)arPts.push({x:arCur.x,y:arCur.y,z:arCur.z})});
+$('arU').addEventListener('click',()=>{arPts.pop()});
+$('arX').addEventListener('click',()=>{if(arS)arS.end()});
+stops.push(()=>{if(arS)arS.end()});
 
 requestAnimationFrame(frame);
 if('serviceWorker' in navigator&&window.isSecureContext){
