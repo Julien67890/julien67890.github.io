@@ -59,11 +59,27 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transfor
 #shot small{opacity:.7}
 @media (orientation:landscape) and (max-height:600px){
 #bar{left:auto;top:0;bottom:0;right:0;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 10px) 8px 8px;flex-direction:row;justify-content:flex-end;align-items:center}
-#btns{flex-direction:column;flex-wrap:nowrap;height:100%;overflow-y:auto;justify-content:flex-start;gap:6px;padding:0}
+#btns{display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:8px;padding:0;align-content:center;justify-items:center}
 #btns .b span{display:none}
 .b{width:46px;height:46px}.b.big{width:56px;height:56px}
 #zoomRow{width:min(320px,45vw)}
 }
+
+.wg{position:absolute;top:calc(env(safe-area-inset-top) + 10px);width:84px;background:var(--ui);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:16px;padding:8px;text-align:center;pointer-events:none;font-size:12px;font-variant-numeric:tabular-nums}
+.wg.off{display:none}
+#wb{left:10px}#wc{right:10px}
+#vial{position:relative;width:68px;height:68px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#d8ff6a 0,#9fd12a 70%,#6f9a12 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+#vial.tube{height:26px;border-radius:13px;margin:21px auto}
+#vial::before,#vial::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1.5px solid rgba(0,0,0,.55);border-radius:50%;width:22px;height:22px}
+#vial.tube::before{border-radius:3px;height:20px;width:24px}#vial.tube::after{display:none}
+#bub{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#f4ffd0 60%,rgba(255,255,255,.4));box-shadow:0 1px 2px rgba(0,0,0,.35)}
+#vial.lvl #bub{box-shadow:0 0 0 2px var(--ok),0 0 8px var(--ok)}
+#dial{position:relative;width:68px;height:68px;margin:0 auto;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
+#rose{position:absolute;inset:0;transition:transform .08s linear}
+#rose b{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;font-size:11px;line-height:14px;font-weight:700}
+#needle{position:absolute;left:50%;top:-12px;width:0;height:0;margin-left:-6px;border:6px solid transparent;border-top:10px solid var(--laser)}
+.wv{margin-top:4px;font-size:13px;font-weight:600}
+@media (orientation:landscape) and (max-height:600px){#wc{right:auto;left:10px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 10px)}}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
 </style>
 </head>
@@ -71,7 +87,9 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transfor
 <div id="stage">
   <video id="v" playsinline muted autoplay></video>
   <div id="fixed"><div id="fh" class="fx"></div><div id="fv" class="fx"></div></div>
-  <div id="lines"><div id="lh" class="ln"></div><div id="lv" class="ln"></div><div id="dot"></div></div>
+  <div id="lines"><div id="lh" class="ln"></div><div id="lv" class="ln"></div></div>
+  <div id="wb" class="wg"><div id="vial"><div id="bub"></div></div><div class="wv" id="bv">0,0°</div></div>
+  <div id="wc" class="wg"><div id="dial"><div id="rose"><b style="transform:translateY(-26px);color:var(--laser)">N</b><b style="transform:translateX(26px)">E</b><b style="transform:translateY(26px)">S</b><b style="transform:translateX(-26px)">O</b></div><div id="needle"></div></div><div class="wv" id="cv">—</div></div>
   <div id="hud"><div id="read"><div id="ang">0,0°</div><div id="sub">Inclinaison avant/arrière : 0°</div><div id="warn">Tenez le téléphone debout pour mesurer</div></div></div>
   <div id="bar">
     <div id="zoomRow"><span>Zoom</span><input id="zr" type="range" min="1" max="5" step="0.1" value="1" aria-label="Zoom"><span id="zval">1,0×</span></div>
@@ -81,6 +99,8 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transfor
       <button class="b big" id="bS" aria-label="Capture d'écran"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
       <button class="b actg" id="bF" aria-label="Traits fixes"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h16" stroke-dasharray="2 2"/></svg><span>Fixes</span></button>
       <button class="b" id="bZ" aria-label="Zoom"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg><span>Zoom</span></button>
+      <button class="b act" id="bB" aria-label="Niveau à bulle"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="4"/><circle cx="12" cy="12" r="2"/></svg><span>Bulle</span></button>
+      <button class="b act" id="bK" aria-label="Boussole"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 4-4 2 2-4z"/></svg><span>Boussole</span></button>
       <button class="b hide" id="bT" aria-label="Lampe"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 6H9zM9 9h6v12H9zM12 13v3"/></svg><span>Lampe</span></button>
       <button class="b" id="bC" aria-label="Calibrer"><svg viewBox="0 0 24 24"><path d="M3 15h18M7 15v-3M12 15v-5M17 15v-3"/></svg><span>Calibrer</span></button>
       <button class="b" id="bP" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Plein écran</span></button>
@@ -107,6 +127,7 @@ const v=$('v'),lines=$('lines'),lh=$('lh'),lv=$('lv'),dot=$('dot'),ang=$('ang'),
 const fixedEl=$('fixed');
 const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let track=null,hwZoom=null,zoom=1,roll=0,pitch=0,offset=0,gx=0,gy=0,gz=0,have=false;
+let hx=0,hy=1,haveH=false,iosOff=null,heading=null;
 let cx=0,cy=0,showH=true,showV=true,showF=true,torch=false,lastBlob=null;
 const fmt=(n,d=1)=>n.toFixed(d).replace('.',',').replace('-0,0','0,0');
 
@@ -133,8 +154,40 @@ function frame(){
     ang.classList.toggle('lvl',Math.abs(shown)<0.5);
     sub.textContent='Inclinaison avant/arrière : '+fmt(pitch,0)+'°';
     warn.style.display=Math.abs(pitch)>65?'block':'none';
+    bubble(shown);
   }
+  if(haveH){heading=(Math.atan2(hx,hy)*180/Math.PI+360)%360;$('rose').style.transform=`rotate(${-heading}deg)`;$('cv').textContent=Math.round(heading)%360+'° '+card(heading)}
   requestAnimationFrame(frame);
+}
+const card=h=>['N','NE','E','SE','S','SO','O','NO'][Math.round(h/45)%8];
+const vial=$('vial'),bub=$('bub');
+function bubble(r){
+  const a=screenAngle()*Math.PI/180,G=Math.hypot(gx,gy,gz)||9.8;
+  const sx=gx*Math.cos(a)+gy*Math.sin(a),su=-gx*Math.sin(a)+gy*Math.cos(a);
+  const flat=Math.abs(gz)/G>0.7;
+  vial.classList.toggle('tube',!flat);
+  let bx,by,deg;
+  if(flat){
+    deg=Math.acos(Math.min(1,Math.abs(gz)/G))*180/Math.PI;
+    const k=25/Math.sin(10*Math.PI/180);let x=sx/G*k,y=-su/G*k;const m=Math.hypot(x,y);if(m>25){x*=25/m;y*=25/m}
+    bx=x;by=y;
+  }else{deg=Math.abs(r);bx=Math.max(-25,Math.min(25,-r*5));by=0}
+  bub.style.transform=`translate(${bx}px,${by}px)`;
+  vial.classList.toggle('lvl',deg<0.5);
+  $('bv').textContent=fmt(deg)+'°';
+}
+function onOrient(e,abs){
+  let al=e.alpha;const be=e.beta,ga=e.gamma;if(be==null||ga==null)return;
+  if(!abs){
+    if(typeof e.webkitCompassHeading!=='number'||al==null)return;
+    if(Math.abs(be)<50||iosOff===null)iosOff=(360-e.webkitCompassHeading)-al;
+    al=al+iosOff;
+  }else if(al==null)return;
+  const d=Math.PI/180,cA=Math.cos(al*d),sA=Math.sin(al*d),cB=Math.cos(be*d),sB=Math.sin(be*d),cG=Math.cos(ga*d),sG=Math.sin(ga*d);
+  let vx,vy;
+  if(Math.abs(cB*cG)>0.7){const h=-(al+screenAngle())*d;vx=Math.sin(h);vy=Math.cos(h)}
+  else{vx=-(cA*sG+sA*sB*cG);vy=-(sA*sG-cA*sB*cG);const m=Math.hypot(vx,vy)||1;vx/=m;vy/=m}
+  const k=haveH?0.15:1;hx+=(vx-hx)*k;hy+=(vy-hy)*k;haveH=true;
 }
 
 async function start(){
@@ -147,6 +200,10 @@ async function start(){
       if(p!=='granted')throw new Error('capteurs');
     }
     window.addEventListener('devicemotion',onMotion);
+    try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function')await DeviceOrientationEvent.requestPermission()}catch(e){}
+    if('ondeviceorientationabsolute' in window)window.addEventListener('deviceorientationabsolute',e=>onOrient(e,true));
+    else window.addEventListener('deviceorientation',e=>onOrient(e,false));
+    setTimeout(()=>{if(!haveH)$('cv').textContent='Indisponible'},2500);
   }catch(e){fail(iOS?"L'accès aux capteurs de mouvement a été refusé. Sur iPhone : Réglages › Safari › Mouvement et orientation, puis rechargez la page.":"L'accès aux capteurs de mouvement a été refusé. Dans Chrome : touchez le cadenas à gauche de l'adresse › Autorisations › Capteurs de mouvement › Autoriser, puis rechargez la page.");return}
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('nocam');
@@ -168,6 +225,8 @@ $('go').addEventListener('click',start);
 function toggle(btn,el,flag){btn.classList.toggle('act',flag);el.classList.toggle('off',!flag)}
 $('bH').addEventListener('click',()=>{showH=!showH;toggle($('bH'),lh,showH)});
 $('bV').addEventListener('click',()=>{showV=!showV;toggle($('bV'),lv,showV)});
+$('bB').addEventListener('click',e=>{const on=$('wb').classList.toggle('off');$('bB').classList.toggle('act',!on)});
+$('bK').addEventListener('click',e=>{const on=$('wc').classList.toggle('off');$('bK').classList.toggle('act',!on)});
 $('bF').addEventListener('click',()=>{showF=!showF;$('bF').classList.toggle('actg',showF);fixedEl.classList.toggle('off',!showF)});
 $('bT').addEventListener('click',()=>{if(!track)return;torch=!torch;track.applyConstraints({advanced:[{torch}]}).then(()=>$('bT').classList.toggle('act',torch)).catch(()=>{torch=false;$('bT').classList.add('hide')})});
 const fsEl=document.documentElement;
@@ -221,7 +280,7 @@ function capture(){
   g.strokeStyle='#ff2b2b';g.lineWidth=2;g.shadowColor='#ff2b2b';g.shadowBlur=10;
   g.beginPath();if(showH){g.moveTo(-L,0);g.lineTo(L,0)}if(showV){g.moveTo(0,-L);g.lineTo(0,L)}g.stroke();
   g.restore();
-  const txt=ang.textContent+'  ·  '+new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
+  const txt=ang.textContent+(heading!==null?'  ·  '+Math.round(heading)%360+'° '+card(heading):'')+'  ·  '+new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
   g.font='600 16px system-ui,sans-serif';const tw=g.measureText(txt).width;
   g.fillStyle='rgba(0,0,0,.55)';g.fillRect(12,H-44,tw+20,32);g.fillStyle='#fff';g.fillText(txt,22,H-22);
   const f=$('flash');f.style.opacity=.8;setTimeout(()=>f.style.opacity=0,120);
