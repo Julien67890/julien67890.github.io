@@ -68,9 +68,6 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transfor
 #zoomRow{width:min(320px,45vw)}
 }
 
-#panel{display:none;gap:22px 14px;flex-wrap:wrap;justify-content:center;background:var(--ui);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:24px;padding:14px 16px 28px;max-width:92vw}
-#panel.on{display:flex}
-@media (orientation:landscape) and (max-height:600px){#panel{flex-direction:column;flex-wrap:nowrap;padding:12px 14px;gap:8px}#panel .b span{position:static;display:none}}
 #logo{width:84px;height:84px}
 #modes{display:grid;gap:12px;width:min(420px,100%)}
 .mode{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;padding:14px 18px;border:1px solid #2a2a2e;border-radius:18px;background:#161618;color:#fff;cursor:pointer;font:inherit}
@@ -139,17 +136,13 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transfor
   <div id="hud"><div id="read"><div id="ang">0,0°</div><div id="sub">Inclinaison avant/arrière : 0°</div><div id="warn">Tenez le téléphone debout pour mesurer</div></div></div>
   <div id="bar">
     <div id="zoomRow"><span>Zoom</span><input id="zr" type="range" min="1" max="5" step="0.1" value="1" aria-label="Zoom"><span id="zval">1,0×</span></div>
-    <div id="panel">
-      <button class="b" id="bC" aria-label="Calibrer"><svg viewBox="0 0 24 24"><path d="M3 15h18M7 15v-3M12 15v-5M17 15v-3"/></svg><span>Calibrer</span></button>
-      <button class="b" id="bP" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Plein écran</span></button>
-    </div>
     <div id="btns">
       <button class="b act" id="bR" aria-label="Traits de niveau (rouges)"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg><span>Les deux</span></button>
       <button class="b big" id="bS" aria-label="Capture d'écran"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
       <button class="b actg" id="bF" aria-label="Traits fixes (verts)"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg><span>Les deux</span></button>
       <button class="b" id="bZ" aria-label="Zoom"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg><span>Zoom</span></button>
       <button class="b hide" id="bT" aria-label="Lampe"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 6H9zM9 9h6v12H9zM12 13v3"/></svg><span>Lampe</span></button>
-      <button class="b" id="bG" aria-label="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Paramètres</span></button>
+      <button class="b" id="bC" aria-label="Calibrer"><svg viewBox="0 0 24 24"><path d="M3 15h18M7 15v-3M12 15v-5M17 15v-3"/></svg><span>Calibrer</span></button>
     </div>
   </div>
 </div>
@@ -320,7 +313,7 @@ function fitLevel(){
 }
 addEventListener('resize',fitLevel);
 if(screen.orientation)screen.orientation.addEventListener('change',fitLevel);else addEventListener('orientationchange',fitLevel);
-function home(){try{screen.orientation.unlock()}catch(e){}stopCam();mode=null;fitLevel();document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('panel').classList.remove('on');$('bG').classList.remove('act');$('start').style.display='flex'}
+function home(){try{screen.orientation.unlock()}catch(e){}stopCam();mode=null;fitLevel();document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('start').style.display='flex'}
 document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>go(b.dataset.m)));
 document.querySelectorAll('.home').forEach(b=>b.addEventListener('click',home));
 
@@ -328,20 +321,10 @@ function toggle(btn,el,flag){btn.classList.toggle('act',flag);el.classList.toggl
 const MODES=[['Les deux','M3 12h18M12 3v18',1,1],['Horizontal','M3 12h18',1,0],['Vertical','M12 3v18',0,1],['Aucun','M3 12h18M12 3v18M5 5l14 14',0,0]];
 function setMode(btn,m,cls){const d=MODES[m];btn.querySelector('path').setAttribute('d',d[1]);btn.querySelector('span').textContent=d[0];btn.classList.toggle(cls,m<3);btn.setAttribute('aria-label',btn.getAttribute('aria-label').split(' :')[0]+' : '+d[0]);return d}
 $('bR').addEventListener('click',()=>{mR=(mR+1)%4;const d=setMode($('bR'),mR,'act');showH=!!d[2];showV=!!d[3];lh.classList.toggle('off',!showH);lv.classList.toggle('off',!showV)});
-$('bG').addEventListener('click',()=>{const on=$('panel').classList.toggle('on');$('bG').classList.toggle('act',on)});
 $('bF').addEventListener('click',()=>{mF=(mF+1)%4;const d=setMode($('bF'),mF,'actg');showFH=!!d[2];showFV=!!d[3];showF=showFH||showFV;$('fh').classList.toggle('off',!showFH);$('fv').classList.toggle('off',!showFV)});
 $('bT').addEventListener('click',()=>{if(!track)return;torch=!torch;track.applyConstraints({advanced:[{torch}]}).then(()=>$('bT').classList.toggle('act',torch)).catch(()=>{torch=false;$('bT').classList.add('hide')})});
 const fsEl=document.documentElement;
 const isFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
-$('bP').addEventListener('click',async()=>{
-  try{
-    if(isFs()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
-    else{await (fsEl.requestFullscreen?fsEl.requestFullscreen({navigationUI:'hide'}):fsEl.webkitRequestFullscreen())}
-  }catch(e){}
-});
-const fsSync=()=>$('bP').classList.toggle('act',!!isFs());
-document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);
-if(!(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen))$('bP').classList.add('hide');
 $('bZ').addEventListener('click',()=>{const r=$('zoomRow');r.classList.toggle('on');$('bZ').classList.toggle('act',r.classList.contains('on'))});
 $('bC').addEventListener('click',()=>{
   if(Math.abs(offset)>0.001){offset=0;$('bC').classList.remove('act');return}
