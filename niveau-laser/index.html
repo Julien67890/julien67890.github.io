@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Niveau laser</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--laser:#ff2b2b;--fix:#22e05a;--ok:#2bff7a;--ui:rgba(18,18,20,.62);--ink:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -297,6 +300,7 @@ $('sSave').addEventListener('click',async()=>{
 });
 
 requestAnimationFrame(frame);
+if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
