@@ -171,7 +171,10 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transfor
 #vAR h2{margin:0;font-size:32px}#vAR p{max-width:30em;text-align:center;opacity:.85;margin:0}
 #arUI{position:fixed;inset:0;display:none;z-index:9}
 #arC{position:absolute;inset:0;width:100%;height:100%}
-.arbar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 12px calc(env(safe-area-inset-bottom) + 16px)}
+.arbar{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 150px);display:flex;gap:10px;padding:0 12px}
+#arUI .tophud{max-width:calc(100% - 40px);width:max-content}
+#arA:disabled{opacity:.45}
+#arQ{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:10px}
 .arbar .cta{flex:1;padding:14px 8px;font-size:15px}
 #modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #modes .mode{grid-template-columns:1fr;grid-template-rows:auto;justify-items:start;row-gap:6px;padding:12px 14px}
@@ -264,7 +267,8 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transfor
 </div>
 <div id="arUI"><canvas id="arC"></canvas>
   <div class="tophud"><b id="arT">0,0 cm</b><small id="arS">Bougez lentement le téléphone pour détecter les surfaces</small></div>
-  <div class="arbar"><button class="cta sec" id="arU">Annuler</button><button class="cta" id="arA">Ajouter un point</button><button class="cta sec" id="arX">Quitter</button></div>
+  <button class="home" id="arQ" aria-label="Quitter"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="arbar"><button class="cta sec" id="arU">Annuler</button><button class="cta" id="arA" disabled>Ajouter un point</button><button class="cta sec" id="arX">Effacer</button></div>
 </div>
 <div id="flash"></div>
 <div id="start">
@@ -423,7 +427,7 @@ async function go(m){
   if(m==='angle')chips();
   if(m==='sound')sReset();
   if(m==='height'){hB=hT=null;hCalc()}
-  if(m!=='laser')try{if(!isFs()&&fsEl.requestFullscreen)fsEl.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}
+  if(m!=='laser'&&m!=='ar')try{if(!isFs()&&fsEl.requestFullscreen)fsEl.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}
   if(ROT.includes(m)){try{screen.orientation.lock('portrait').catch(()=>{})}catch(e){}}
   fitLevel();
   setTimeout(()=>{if(!have){warn.textContent='Aucun capteur de mouvement détecté sur cet appareil';warn.style.display='block';$('rx').textContent='—';$('ry').textContent='—'}},1500);
@@ -636,15 +640,16 @@ $('arGo').addEventListener('click',async()=>{
     const c=document.createElement('canvas'),gl=c.getContext('webgl',{xrCompatible:true});
     if(gl.makeXRCompatible)await gl.makeXRCompatible();
     s.updateRenderState({baseLayer:new XRWebGLLayer(s,gl)});
-    const ref=await s.requestReferenceSpace('local'),vs=await s.requestReferenceSpace('viewer'),hts=await s.requestHitTestSource({space:vs});
+    const ref=await s.requestReferenceSpace('local'),vs=await s.requestReferenceSpace('viewer'),hts=await s.requestHitTestSource({space:vs,entityTypes:['plane','point']}).catch(()=>s.requestHitTestSource({space:vs}));
+    const t0=performance.now();let lastHit=0;
     $('arUI').style.display='block';
     s.addEventListener('end',()=>{try{hts.cancel()}catch(e){}arS=null;$('arUI').style.display='none'});
     const ov=$('arC');
     const onF=(t,f)=>{
       if(!arS)return;s.requestAnimationFrame(onF);
       const L=s.renderState.baseLayer;gl.bindFramebuffer(gl.FRAMEBUFFER,L.framebuffer);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      const pose=f.getViewerPose(ref);if(!pose)return;const view=pose.views[0];
-      const hr=f.getHitTestResults(hts);arCur=hr.length?hr[0].getPose(ref).transform.position:null;
+      const pose=f.getViewerPose(ref);if(!pose){$('arS').textContent='Initialisation du suivi… bougez doucement le téléphone';$('arA').disabled=true;return}const view=pose.views[0];
+      const hr=f.getHitTestResults(hts);arCur=hr.length?hr[0].getPose(ref).transform.position:null;if(arCur)lastHit=t;$('arA').disabled=!arCur;
       const P=view.projectionMatrix,V=view.transform.inverse.matrix;
       const [g,W,H]=fitCanvas(ov);g.clearRect(0,0,W,H);
       const proj=p=>{const x=V[0]*p.x+V[4]*p.y+V[8]*p.z+V[12],y=V[1]*p.x+V[5]*p.y+V[9]*p.z+V[13],z=V[2]*p.x+V[6]*p.y+V[10]*p.z+V[14],w=V[3]*p.x+V[7]*p.y+V[11]*p.z+V[15];
@@ -655,7 +660,7 @@ $('arGo').addEventListener('click',async()=>{
         const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2},txt=fmtLen(dist3(all[i-1],all[i]));g.shadowBlur=0;g.fillStyle='rgba(0,0,0,.65)';const tw=g.measureText(txt).width+16;g.fillRect(m.x-tw/2,m.y-14,tw,28);g.fillStyle='#fff';g.fillText(txt,m.x,m.y);g.shadowBlur=6}
       g.setLineDash([]);arPts.forEach(p=>{const q=proj(p);if(q){g.beginPath();g.arc(q.x,q.y,7,0,7);g.fillStyle='#fff';g.fill()}});
       if(arCur){const q=proj(arCur);if(q){g.shadowBlur=0;g.lineWidth=2.5;g.strokeStyle='#fff';g.beginPath();g.arc(q.x,q.y,16,0,7);g.stroke();g.beginPath();g.arc(q.x,q.y,3,0,7);g.fillStyle='#ff2b2b';g.fill()}}
-      $('arS').textContent=arCur?(arPts.length?'Segment en cours : '+fmtLen(dist3(arPts[arPts.length-1],arCur)):'Visez le premier point puis touchez « Ajouter un point »'):'Bougez lentement le téléphone pour détecter les surfaces';
+      $('arS').textContent=arCur?(arPts.length?'Segment en cours : '+fmtLen(dist3(arPts[arPts.length-1],arCur)):'Visez le premier point puis touchez « Ajouter un point »'):(t-t0>6000&&!lastHit?'Aucune surface trouvée. Visez le sol ou une table bien éclairée, avec des motifs, à 30 cm – 2 m, en balayant lentement':'Balayez lentement une surface avec la caméra pour la détecter');
       $('arT').textContent=fmtLen(arTotal());
     };
     s.requestAnimationFrame(onF);
@@ -663,7 +668,8 @@ $('arGo').addEventListener('click',async()=>{
 });
 $('arA').addEventListener('click',()=>{if(arCur)arPts.push({x:arCur.x,y:arCur.y,z:arCur.z})});
 $('arU').addEventListener('click',()=>{arPts.pop()});
-$('arX').addEventListener('click',()=>{if(arS)arS.end()});
+$('arX').addEventListener('click',()=>{arPts=[]});
+$('arQ').addEventListener('click',()=>{if(arS)arS.end()});
 stops.push(()=>{if(arS)arS.end()});
 
 requestAnimationFrame(frame);
