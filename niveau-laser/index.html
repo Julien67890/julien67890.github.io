@@ -642,7 +642,7 @@ $('arGo').addEventListener('click',async()=>{
     const ref=await s.requestReferenceSpace('local'),vs=await s.requestReferenceSpace('viewer'),hts=await s.requestHitTestSource({space:vs,entityTypes:['plane','point']}).catch(()=>s.requestHitTestSource({space:vs}));
     const t0=performance.now();let lastHit=0;
     $('arUI').style.display='block';
-    s.addEventListener('end',()=>{try{hts.cancel()}catch(e){}arS=null;$('arUI').style.display='none'});
+    s.addEventListener('end',()=>{try{hts.cancel()}catch(e){}arS=null;$('arUI').style.display='none';setTimeout(()=>{try{if(isFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document).catch?.(()=>{})}catch(e){}},300)});
     const ov=$('arC');
     const onF=(t,f)=>{
       if(!arS)return;s.requestAnimationFrame(onF);
