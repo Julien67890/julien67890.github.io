@@ -427,7 +427,6 @@ async function go(m){
   if(m==='angle')chips();
   if(m==='sound')sReset();
   if(m==='height'){hB=hT=null;hCalc()}
-  if(m!=='laser'&&m!=='ar')try{if(!isFs()&&fsEl.requestFullscreen)fsEl.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}
   if(ROT.includes(m)){try{screen.orientation.lock('portrait').catch(()=>{})}catch(e){}}
   fitLevel();
   setTimeout(()=>{if(!have){warn.textContent='Aucun capteur de mouvement détecté sur cet appareil';warn.style.display='block';$('rx').textContent='—';$('ry').textContent='—'}},1500);
